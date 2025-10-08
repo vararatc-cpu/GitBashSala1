@@ -1,0 +1,104 @@
+<!DOCTYPE HTML>
+<html class="html">
+				<head>
+								<title>Calculadora Simple</title>
+								<meta charset="utf-8"> 
+								<style>
+												.html{
+																background-color:#5f5f5f;
+																text-align:center
+																}
+												.title{
+																color:white;
+																font-size: 60px;
+																}
+												.numbers{
+																outline: none;
+																border-radius: 10px;
+																border: solid 5px;
+																border-color:#222222;
+																margin: 5px;
+																color:#ffffff;
+																background-color:#282828;
+																width:70px;
+																height:70px;
+																font-size:50px
+																}
+												.operadores{
+																outline: none;
+																border-radius: 10px;
+																border: solid 5px;
+																border-color:#222222;
+																margin: 5px;
+																color:#e00014;
+																background-color:#282828;
+																width:70px;
+																height:70px;
+																font-size:50px
+																}
+												.clear{
+																border-radius: 30px;
+																border: solid 5px;
+																border-color:#222222;
+																margin: 0px 0px 0px 0px;
+																color: white;
+																background-color:#e00014;
+																width:60px;
+																height:60px;
+																font-size:40px
+																}
+												.result{
+																width: 230px;
+																height: 60px;
+																margin: 0px 10px 5px 5px;
+																background-color: #989898;
+																outline:none;
+																border:none;
+																border-radius: 10px;
+																color: white;
+																font-size: 35px;
+																}
+								</style>
+				</head>
+				<body>
+								<h1 class="title">
+								Calculadora</h1>
+								<input class="result" type="text" id="result" placeholder="Result">
+								<button class="clear" onclick="limpio();">C</button><br>
+								<button class="numbers" onclick="actualizar(7);">7</button>
+								<button class="numbers" onclick="actualizar(8);">8</button>
+								<button class="numbers" onclick="actualizar(9);">9</button>
+								<button class="operadores" onclick="actualizar('/');">÷</button>
+								<br>
+								<button class="numbers" onclick="actualizar(4);">4</button>
+								<button class="numbers" onclick="actualizar(5);">5</button>
+								<button class="numbers" onclick="actualizar(6);">6</button>
+								<button class="operadores" onclick="actualizar('*');">x</button>
+								<br>
+								<button class="numbers" onclick="actualizar(1);">1</button>
+								<button class="numbers" onclick="actualizar(2);">2</button>
+								<button class="numbers" onclick="actualizar(3);">3</button>
+								<button class="operadores" onclick="actualizar('-');">-</button>
+								<br>
+								<button class="operadores" onclick="actualizar('.');">.</button>
+								<button class="numbers" onclick="actualizar(0);">0</button>
+								<button class="operadores" onclick="result.value = eval(result.value)">=</button>
+								<button class="operadores" onclick="actualizar('+');">+</button>
+								
+								<!-----------script---------->
+								
+								<script>
+								//--------------functions---------
+								
+												function actualizar (val) {
+																console.log("valor")
+																var x =  document.getElementById("result").value;
+																document.getElementById("result").value = x + val;
+																};
+												function limpio() {
+																console.log("Limpiar Área")
+																	document.getElementById("result").value = "";
+																}
+								</script>
+				</body>
+</html>

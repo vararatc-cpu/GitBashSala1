@@ -1,0 +1,225 @@
+<!DOCTYPE HTML>
+<html lang="es">
+				<head>
+								<meta charset="utf-8">
+								<title>Tu nombre en emojis</title>
+								<style>
+												body{
+																text-align:center;
+																background-color: #ff8b8b;
+																}
+												h2{
+																color:#ffffff;
+																}
+												p{
+																
+																color: #ff8b8b;
+																text-align:left;
+																}
+												#name{
+																outline:none;
+																background-color:#565656;
+																color: white;
+																margin: 5px;
+																font-size: 20px;
+																}
+												.button{
+																background-color: #2823be;
+																color:white;
+																font-size: 30px;
+																border-color: #3cc8dc;
+																border:solid 4px;
+																}
+								</style>
+				</head>
+				<body>
+								<h2>Escribe tu nombre<br>y se transformará en emojis</h2>
+								<input type="name" placeholder="Escribe tu nombre" id="name">
+								<button class="button" onclick="crear();">Transformar</button>
+								<p id="a0"></p>
+								<p id="a1"></p>
+								<p id="a2"></p>
+								<p id="a3"></p>
+								<p id="a4"></p>
+								<p id="a5"></p>
+								<p id="a6"></p>
+								<p id="a7"></p>
+								<p id="a7"></p>
+								<p id="a8"></p>
+								<p id="a9"></p>
+								<p id="a10"></p>
+								<p id="a11"></p>
+								<p id="a12"></p>
+								<p id="a13"></p>
+								<p id="a14"></p>
+								<p id="a15"></p>
+								<p id="a16"></p>
+								<p id="a17"></p>
+								<p id="a18"></p>
+								<p id="a19"></p>
+								<p id="a20"></p>
+								<p id="a21"></p>
+								<p id="a22"></p>
+								<p id="a23"></p>
+								<p id="a24"></p>
+								<p id="a25"></p>
+								<p id="a26"></p>
+								<p id="a27"></p>
+								<p id="a28"></p>
+								<p id="a29"></p>
+								<br><hr>
+								<h3 id="end">Espero te haya gustado cualquier error comentame gracias 😉</h3>
+								<script>
+												var a = "✈️✈️✈️✈️<br>✈️..........✈️<br>✈️✈️✈️✈️<br>✈️..........✈️<br>✈️..........✈️<hr>";
+												var b = "😜😜😜.....<br>😜........😜<br>😜😜😜.....<br>😜😜😜.....<br>😜........😜<br>😜😜😜.....<hr>";
+												var c = "😼😼😼😼<br>😼<br>😼<br>😼<br>😼<br>😼😼😼😼<hr>";
+												var d = "🏜️🏜️🏜️<br>🏜️........🏜️<br>🏜️.........🏜️<br>🏜️.........🏜️<br>🏜️........🏜️<br>🏜️🏜️🏜️<hr>";
+												var e = "🙈🙈🙈🙈<br>🙈<br>🙈🙈🙈🙈<br>🙈🙈🙈🙈<br>🙈<br>🙈🙈🙈🙈<hr>";
+												var f = "⚽⚽⚽⚽<br>⚽<br>⚽⚽⚽<br>⚽<br>⚽<br>⚽<hr>";
+												var g = "😎😎😎😎<br>😎..........😎<br>😎<br>😎.....😎😎<br>😎..........😎<br>😎😎😎😎<hr>";
+												var h = "🌍..........🌍<br>🌍..........🌍<br>🌍🌍🌍🌍<br>🌍🌍🌍🌍<br>🌍..........🌍<br>🌍..........🌍<hr>";
+												var i = "🦎🦎🦎🦎<br>.....🦎🦎.....<br>.....🦎🦎.....<br>.....🦎🦎.....<br>.....🦎🦎.....<br>🦎🦎🦎🦎<hr>";
+												var j = ".....🍹🍹🍹<br>...............🍹<br>...............🍹<br>...🍹......🍹<br>.....🍹...🍹<br>......🍹🍹<hr>";
+												var k = "🐨........🐨<br>🐨....🐨<br>🐨🐨<br>🐨🐨<br>🐨....🐨<br>🐨........🐨<hr>";
+												var l = "🦁<br>🦁<br>🦁<br>🦁<br>🦁<br>🦁🦁🦁🦁<hr>";
+												var m = "🖐🏻...............🖐🏻<br>🖐🏻🖐🏻.....🖐🏻🖐🏻<br>🖐🏻.....🖐🏻.....🖐🏻<br>🖐🏻...............🖐🏻<br>🖐🏻...............🖐🏻<hr>";
+												var n = "❄️❄️..........❄️<br>❄️..❄️........❄️<br>❄️....❄️......❄️<br>❄️......❄️....❄️<br>❄️........❄️..❄️<br>❄️..........❄️❄️<hr>";
+												var ñ = "👶🏼👶🏼👶🏼👶🏼👶🏼<br><br>👶🏼👶🏼..........👶🏼<br>👶🏼....👶🏼......👶🏼<br>👶🏼........👶🏼..👶🏼<br>👶🏼..........👶🏼👶🏼<hr>";
+												var o = "🐼🐼🐼🐼<br>🐼..........🐼<br>🐼..........🐼<br>🐼..........🐼<br>🐼..........🐼<br>🐼🐼🐼🐼<hr>";
+												var p = "🦆🦆🦆🦆<br>🦆..........🦆<br>🦆..........🦆<br>🦆🦆🦆🦆<br>🦆<br>🦆<hr>";
+												var q = "🧀🧀🧀🧀<br>🧀..........🧀<br>🧀..........🧀<br>🧀...🧀..🧀<br>🧀.....🧀🧀<br>🧀🧀🧀🧀<br>................🧀<hr>";
+												var r = "🐀🐀🐀<br>🐀.........🐀<br>🐀🐀🐀<br>🐀.......🐀<br>🐀........🐀<br>🐀.........🐀<hr>";
+												var s = "🍉🍉🍉🍉<br>🍉<br>🍉🍉🍉🍉<br>...............🍉<br>...............🍉<br>🍉🍉🍉🍉<hr>";
+												var t = "🐅🐅🐅🐅🐅<br>..........🐅<br>..........🐅<br>..........🐅<br>..........🐅<br>..........🐅<hr>";
+												var u = "🍇..........🍇<br>🍇..........🍇<br>🍇..........🍇<br>🍇..........🍇<br>🍇..........🍇<br>🍇🍇🍇🍇<hr>";
+												var v = "💉...............💉<br>💉...............💉<br>...💉..........💉<br>.....💉.....💉<br>......💉..💉<br>.........💉<hr>";
+												var w = "🌊...............🌊<br>🌊...............🌊<br>🌊.....🌊.....🌊<br>🌊.🌊...🌊.🌊<br>.🌊............🌊<hr>";  
+												var x = "❌...............❌<br>.....❌.....❌<br>..........❌<br>.....❌.....❌<br>❌...............❌<hr>";
+												var y = "⛵...............⛵<br>...⛵........⛵<br>.......⛵⛵<br>.........⛵<br>.........⛵<br>.........⛵<hr>";
+												var z = "🧟‍♂️🧟‍♂️🧟‍♂️🧟‍♂️<br>.............🧟‍♂️<br>..........🧟‍♂️<br>.....🧟‍♂️<br>..🧟‍♂️<br>🧟‍♂️🧟‍♂️🧟‍♂️🧟‍♂️<hr>";
+												var A = a;
+												var B = b;
+												var C = c;
+												var D = d;
+												var E = e;
+												var F = f;
+												var G = g;
+												var H = h;
+												var I = i;
+												var J = j;
+												var K = k;
+												var L = l;
+												var O = o;
+												var P = p;
+												var Q = q;
+												var R = r;
+											 var S = s;
+											 var T = t;
+											 var U = u;
+											 var V = v;
+											 var W = w;
+											 var X = x;
+											 var Y = y;
+											 var Z = z;	
+											 var space = " ";
+											 var name;
+											 
+											 function crear() {
+											 				for (var i2 = 0; i2 <=29; i2++) {
+											 							var di = "a" + i2;
+											 								document.getElementById(di).innerHTML = "";
+											 								}
+											 				name = document.getElementById("name").value;
+											 				
+											 								for (i1 = 0; i1 <= 29;i1++ ) {
+											 												id = "a" + i1;
+											 												name = document.getElementById("name").value;
+											 												name = name.replace(/ /g, "");
+											 												var na = name[i1];
+											 												if(na === "a" || na === "A" || na === "á") {
+											 																document.getElementById(id).innerHTML = a;
+											 																}
+											 												else if(na === "b" || na === "B") {
+											 																document.getElementById(id).innerHTML = b;
+											 																}
+											 												else if(na === "c" || na === "C") {
+											 																document.getElementById(id).innerHTML = c;
+											 																}
+											 												else if(na === "d" || na === "D") {
+											 																document.getElementById(id).innerHTML = d;
+											 																}
+											 												else if(na === "e" || na === "E" || na === "é") {
+											 																document.getElementById(id).innerHTML = e;
+											 																}
+											 												else if(na === "f" || na === "F") {
+											 																document.getElementById(id).innerHTML = f;
+											 																}
+											 												else if(na === "g" || na === "G") {
+											 																document.getElementById(id).innerHTML = g;
+											 																}
+											 												else if(na === "h" || na === "H") {
+											 																document.getElementById(id).innerHTML = h;
+											 																}
+											 												else if(na === "i" || na === "I" || na === "í") {
+											 																document.getElementById(id).innerHTML = i;
+											 																}
+											 												else if(na === "j" || na === "J") {
+											 																document.getElementById(id).innerHTML = j;
+											 																}
+											 												else if(na === "k" || na === "K") {
+											 																document.getElementById(id).innerHTML = k;
+											 																}
+											 												else if(na === "l" || na === "L") {
+											 																document.getElementById(id).innerHTML = l;
+											 																}
+											 												else if(na === "m" || na === "M") {
+											 																document.getElementById(id).innerHTML = m;
+											 																}
+											 												else if(na === "n" || na === "N") {
+											 																document.getElementById(id).innerHTML = n;
+											 																}
+											 												else if(na === "ñ" || na === "Ñ") {
+											 																document.getElementById(id).innerHTML = ñ;
+											 																}
+											 												else if(na === "o" || na === "O" || na === "ó") {
+											 																document.getElementById(id).innerHTML = o;
+											 																}
+											 												else if(na === "p" || na === "P") {
+											 																document.getElementById(id).innerHTML = p;
+											 																}
+											 												else if(na === "q" || na === "Q") {
+											 																document.getElementById(id).innerHTML = q;
+											 																}
+											 												else if(na === "r" || na === "R") {
+											 																document.getElementById(id).innerHTML = r;
+											 																}
+											 												else if(na === "s" || na === "S") {
+											 																document.getElementById(id).innerHTML = s;
+											 																}
+											 												else if(na === "t" || na === "T") {
+											 																document.getElementById(id).innerHTML = t;
+											 																}
+											 												else if(na === "u" || na === "U" || na === "ú") {
+											 																document.getElementById(id).innerHTML = u;
+											 																}
+											 												else if(na === "v" || na === "V") {
+											 																document.getElementById(id).innerHTML = v;
+											 																}
+											 												else if(na === "w" || na === "W") {
+											 																document.getElementById(id).innerHTML = w;
+											 																}
+											 												else if(na === "x" || na === "X") {
+											 																document.getElementById(id).innerHTML = x;
+											 																}
+											 												else if(na === "y" || na === "Y") {
+											 																document.getElementById(id).innerHTML = y;
+											 																}
+											 												else if(na === "z" || na === "Z") {
+											 																document.getElementById(id).innerHTML = z;
+											 																}
+											 												}
+											 												
+											 				}
+								</script>
+				</body>
+</html>

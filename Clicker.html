@@ -1,0 +1,483 @@
+<!doctype html>
+<html style="background-color:#fff074;" lang="es">
+				<head>
+								<title>Clicker,juego</title>
+								<meta charset="utf-8">
+								<style>
+												.xs{
+																font-size: 20px;
+																}
+												.title{
+																color:#0700fa;
+																border:solid 5px;
+																border-color:#ff5d5d;
+																font-size:50px;
+																text-align:center;
+																margin: 10px;
+																}
+												.unaLinea{
+																display:inline;
+																}
+												.one{
+																background-color:#50b153;
+																border:solid 4px;
+																border-radius:5px;
+																font-size:20px;
+																}
+												.two{
+																background-color:#14df18;
+																border:solid 4px;
+																border-radius:5px;
+																font-size:20px;
+																}
+												.button{
+																margin: 0px 80px 0px 80px;
+																font-size:40px;
+																background-color:#ff5d5d;
+																border:solid 4px;
+																border-radius:5px;
+																}
+												.intro{
+																border:solid 4px;
+																border-radius:5px;
+																}
+												.credits{
+																color:#8f8f8f;
+																margin: 0px 80px 0px 80px;
+																}
+												.comprar{
+																font-size:25px;
+																width: 200px;
+																height: 80px;
+																border: solid 3px;
+																border-color: #ff7f74;
+																border-radius:20px;
+																color: white;																
+																background-color: #474747;
+																margin: 5px;
+																}
+												.casa{
+																position:relative;
+																width:50px;
+																height:60px;			
+																}
+												.fabrica{
+																position:relative;
+																width:60px;
+																height:50px;
+																}
+												.win{
+																width:300px;
+																height:300px;
+																margin:auto;
+																}
+								</style>
+				</head>
+				<body>
+								<div>
+								<h1 class="title">Bienvenido</h1>
+								<div class="intro">
+								<h3>Este es mi primer<br><em>CLICKER</em><br>y espero que lo disfrutes.</h3><hr>
+								<h3>Instrucciones</h3>
+								<p>El juego trata sobre recolectar energía<br> dando click en el ⚡ que esta abajo,<br> este es la fuente de energia y te servira<br> para comprar cosas como casas,<br> edificios y obtener mayor energía.<br>Y cada propiedad que compres como <br>una casa o edificio te dará energía <br>adicional 😉.El objetivo es llegar a 100 <br>millones de energía⚡ para <br>GANAR EL JUEGO.</p></div>
+								</div><br>
+								<div>
+								<button class="button" type="button" onclick="start()">Comenzar juego</button><hr>
+								<h2 style="display:inline;">Fuente de  energía👉🏻</h2> 
+								<p type="button" onclick="clic()" style="font-size:100px;text-align:right;display:inline;" >⚡</p><br>
+								<p  class="xs" style="display:inline;">Energía acomulada:</p>
+								<p class="xs" id="energia" style="display:inline;"></p><br>
+								<p class="unaLinea" style="font-size:20px;">Energía gratis por segundo: </p>
+								<p  class="xs" style="display:inline;" id="energiaXs"></p>
+								</div><br>
+								<div class="one" style="font-size:20px;">
+								<button class="comprar" type="button" onclick="comprarCasa()">Comprar Casa🏠</button><br>
+								<p class="unaLinea">Casa: </p>
+								<p class="unaLinea" id="casa"></p><br>
+								<p class="unaLinea">Tienes: </p>
+								<p class="unaLinea" id="nCasa">0</p>
+								<p class="xs">Energía que da por segundo: 1⚡</p>
+								<h3 id="imgCasa"></h3>
+								</div>
+								<br>
+								<div class="two" style="font-size:20px;">
+							 <button class="comprar" type="button" onclick="comprarEdificio()">Comprar edificio🏢</button><br>
+								<p class="unaLinea">Edificio: </p>
+								<p class="unaLinea" id="edificio"></p><br>
+								<p class="unaLinea">Tienes: </p>
+								<p class="unaLinea" id="nEdificio">0</p>
+								<p class="xs">Energía que da por segundo: 10⚡</p>
+								<h3 id="imgEdificio"></h3>
+								</div>
+								<br>
+								<div class="one"  style="font-size:20px;">
+							 <button class="comprar" type="button" onclick="comprarFabrica()">Comprar fábrica🏭</button><br>
+								<p class="unaLinea">Fabrica: </p>
+								<p class="unaLinea" id="fabrica"></p><br>
+								<p class="unaLinea">Tienes: </p>
+								<p class="unaLinea" id="nFabrica">0</p>
+								<p class="xs">Energía que da por segundo: 100⚡</p>
+								<h3 id="imgFabrica"></h3>
+								<div>
+								<button class="comprar" type="button" onclick="comprarTrabajo()">Comprar trabajador👷</button><br>
+								<p class="unaLinea">Trabajador: </p>
+								<p class="unaLinea" id="trabajo"></p><br>
+								<p class="unaLinea">Tienes: </p>
+								<p class="unaLinea" id="nTrabajo">0</p>
+								<p class="xs">Energía que da por segundo: 100⚡</p>
+								<h3 id="imgTrabajo"></h3>
+								</div>
+								</div>
+								<br>
+								<div class="two" style="font-size:20px;">
+							 <button class="comprar" type="button" onclick="comprarCiudad()">Comprar ciudad🏙️</button><br>
+								<p class="unaLinea">Ciudad: </p>
+								<p class="unaLinea" id="ciudad"></p><br>
+								<p class="unaLinea">Tienes: </p>
+								<p class="unaLinea" id="nCiudad">0</p>
+								<p class="xs">Energía que da por segundo: 1000⚡</p>
+								<h3 id="imgCiudad"></h3>
+								</div>
+								<br>
+								<div class="one" style="font-size:20px;">
+							 <button class="comprar" type="button" onclick="comprarPais()">Comprar país🗾</button><br>
+								<p class="unaLinea">País: </p>
+								<p class="unaLinea" id="pais"></p><br>
+								<p class="unaLinea">Tienes: </p>
+								<p class="unaLinea" id="nPais">0</p>
+								<p class="xs">Energía que da por segundo: 10000⚡</p>
+								<h3 id="imgPais"></h3>
+								</div>
+								<br>
+								<div class="two" style="font-size:20px;">
+							 <button class="comprar" type="button" onclick="comprarContinente()">Comprar continente🗺️</button><br>
+								<p class="unaLinea">Continente: </p>
+								<p class="unaLinea" id="continente"></p><br>
+								<p class="unaLinea">Tienes: </p>
+								<p class="unaLinea" id="nContinente">0</p>
+								<p class="xs">Energía que da por segundo: 100000⚡</p>
+								<h3 id="imgContinente">hola</h3>
+								</div>
+								<br>
+								<div class="one" style="font-size:20px;">
+							 <button class="comprar" type="button" onclick="comprarPlaneta()">Comprar planeta🌐</button><br>
+								<p class="unaLinea">Planeta: </p>
+								<p class="unaLinea" id="planeta"></p><br>
+								<p class="unaLinea">Tienes: </p>
+								<p class="unaLinea" id="nPlaneta">0</p>
+								<p class="xs">Energía que da por segundo: 1000000⚡</p>
+								<h3 id="imgPlaneta">hola</h3>
+								</div><hr>
+								<h3 id="win"></h3>
+								<button class="button" type="button" onclick="reset()">Reiniciar</button><br>
+								<hr>
+								<p class="credits">     <strong><em>CRÉDITOS </em><br><strong><em> Creador: </em>Samuel Ararat.<br><em> Ayudantes:</em><br>Margarita Valarezo, Rayniel Maldonado  </strong>  <br>Lenguajes utilizados: <br>Html, JavaScript y CSS.</p>
+								
+								
+								
+								
+								<script type="text/javascript">
+											 var energy = -1;
+												var casa = 0;
+												var edificio = 0;
+												var fabrica = 0;
+												var trabajo = 0;
+												var ciudad = 0;
+												var pais = 0;
+												var continente = 0;
+												var planeta = 0;
+												var valorCasa = 10;
+												var valorEdificio = 100;
+												var valorFabrica = 1000;
+												var valorTrabajo = 100;
+												var valorCiudad = 10000;
+												var valorPais = 100000; 
+												var valorContinente = 1000000;
+												var valorPlaneta = 10000000;
+												var imgCasa = "";
+												var imgEdificio = "";
+												var imgFabrica = "";
+												var imgTrabajo = "";
+												var imgCiudad = "";
+												var imgPais = "";
+												var imgContinente = "";
+												var imgPlaneta = '';
+												var win = 1;			
+												var total = casa + edificio + fabrica + ciudad + pais + continente + planeta + trabajo + energy;															
+																								
+
+//------------------------------------------            
+												
+												function clic() {
+																				if (energy >= 0) {
+																				energy++		
+																				document.getElementById("energia").innerHTML = energy;																		
+																}	else {
+																								alert("Primero tienes que dar click en Comenzar Juego")
+																				}
+																}
+//------------------------------------------
+												function comprarCasa() {
+																if (energy >= valorCasa) {
+																casa++
+																console.log("Casas: " + casa);
+																energy -= valorCasa;
+																valorCasa =		2 * casa + valorCasa;
+																imgCasa += " " + "<img src='https://www.gifss.com/arquitectura/casas/casa-18.gif' class='fabrica'>";
+																
+																document.getElementById("energia").innerHTML = energy;
+																document.getElementById("imgCasa").innerHTML = imgCasa ;
+																console.log(imgCasa)
+																} else {
+																								alert("No tienes suficiente energía");
+																				}
+																}
+      //------------------------------------
+      				
+																function comprarEdificio() {
+																if (energy >= valorEdificio) {
+																edificio++
+																console.log("Edificios: " + edificio);
+																energy -= valorEdificio;
+																valorEdificio =		5 * edificio + valorEdificio;
+																imgEdificio += " " + "<img src='https://jonallozano.com/wp-content/uploads/2016/10/deepblue_letters_0006_L.gif' class='casa'>";
+																document.getElementById("energia").innerHTML = energy;
+																document.getElementById("imgEdificio").innerHTML = imgEdificio;
+																} else {
+																								alert("No tienes suficiente energía");
+																				}
+																}
+																
+																
+//------------------------------------------
+																function comprarFabrica() {
+																if (energy >= valorFabrica) {
+																fabrica++
+																console.log("Fábricas: " + fabrica);
+																energy = energy - valorFabrica;
+																valorFabrica =		8 * fabrica + valorFabrica;
+																imgFabrica = imgFabrica + " " + "<img src='https://i.pinimg.com/originals/76/c8/5b/76c85bfd108c6f4667d762d0e9670520.gif' class='fabrica'>";
+																document.getElementById("energia").innerHTML = energy;
+																document.getElementById("imgFabrica").innerHTML = imgFabrica;
+																} else {
+																								alert("No tienes suficiente energía");
+																				}
+																}
+																
+																
+//------------------------------------------
+																function comprarTrabajo() {
+																if (fabrica == 0) {
+																				alert("Primero tienes que comprar una fabrica")
+																				}
+																else if (energy < valorTrabajo) {
+																				alert("No tienes suficiente energía");
+																				}
+																else if (trabajo >= 24) {
+																				alert("Solo puedes tener 3 trabajadores por cada Fábrica. Y un maximo de 24 trabajadores.");
+																				}
+																else {
+																				condicion();
+																} 
+																								
+																				
+																}
+																
+																function condicion() {
+																			if (trabajo / 3 < fabrica) {
+																								trabajo++
+																console.log("Trabajadores: " + trabajo);
+																energy = energy - valorTrabajo;
+																imgTrabajo = imgTrabajo + " " + "<img src='https://thumbs.gfycat.com/SplendidGreatBlackbuck-size_restricted.gif' class='fabrica'>";
+																document.getElementById("energia").innerHTML = energy;
+																document.getElementById("imgTrabajo").innerHTML = imgTrabajo;
+																
+																								} else {
+																												alert("Solo puedes tener 3 trabajadores por cada Fábrica. Y un maximo de 24 trabajadores.")
+																												}
+																				}
+																
+//------------------------------------------
+																function comprarCiudad() {
+																if (energy >= valorCiudad) {
+																ciudad++
+																console.log("Ciudad: " + ciudad);
+																energy = energy - valorCiudad;
+																valorCiudad =		6 * ciudad + valorCiudad;
+																imgCiudad = imgCiudad + " " + "<img src='https://i0.wp.com/digitalpolicylaw.com/wp-content/uploads/2020/07/Dplnews_smart-city_as060720.gif?fit=800%2C600&ssl=1' class='fabrica'>";
+																document.getElementById("energia").innerHTML = energy;
+																document.getElementById("imgCiudad").innerHTML = imgCiudad;
+																} else {
+																								alert("No tienes suficiente energía");
+																				}
+																}
+																
+																
+//------------------------------------------
+																function comprarPais() {
+																if (energy >= valorPais) {
+																pais++
+																console.log("País: " + pais);
+																energy = energy - valorPais;
+																valorPais =		6 * pais + valorPais;
+																imgPais = imgPais + " " + "<img src='https://i.pinimg.com/originals/57/b4/2e/57b42e2e8600482de315ee5a0ffb8247.gif' class='fabrica'>";
+																document.getElementById("energia").innerHTML = energy;
+																document.getElementById("imgPais").innerHTML = imgPais;
+																} else {
+																								alert("No tienes suficiente energía");
+																				}
+																}
+																
+																
+//------------------------------------------
+																function comprarContinente() {
+																if (energy >= valorContinente) {
+																continente++
+																console.log("Continente: " + continente);
+																energy = energy - valorContinente;
+																valorContinente =		8 * continente + valorContinente;
+																imgContinente = imgContinente + " " + "<img src='https://vignette.wikia.nocookie.net/prehistrico/images/8/8e/Pangea_animation_03.gif/revision/latest/scale-to-width-down/340?cb=20140315161122&path-prefix=es' class='fabrica'>";
+																document.getElementById("energia").innerHTML = energy;
+																document.getElementById("imgContinente").innerHTML = imgContinente;
+																} else {
+																								alert("No tienes suficiente energía");
+																				}
+																}
+																
+																
+//------------------------------------------
+																
+																function comprarPlaneta() {
+																if (energy >= valorPlaneta) {
+																planeta++
+																console.log("Planeta: " + planeta);
+																energy = energy - valorPlaneta;
+																valorPlaneta =		8 * planeta + valorPlaneta;
+																imgPlaneta = imgPlaneta + " " + "<img src='https://www.nationalgeographic.com.es/medio/2016/04/11/55-cancri-e_a9d7b21a.gif' class='fabrica'>";
+																document.getElementById("energia").innerHTML = energy;
+																document.getElementById("imgPlaneta").innerHTML = imgPlaneta;
+																} else {
+																								alert("No tienes suficiente energía");
+																				}
+																}
+																
+																
+//------------------------------------------
+																setInterval(function () {
+																				document.getElementById("energia").innerHTML = energy;
+												document.getElementById("energia").innerHTML = energy;
+																						document.getElementById("energiaXs").innerHTML = casa + edificio * 10 + fabrica * 100 + ciudad * 1000 + pais * 10000 + continente * 100000 + planeta * 1000000 + trabajo * 100;		
+																								document.getElementById("casa").innerHTML = valorCasa + " $";
+																								document.getElementById("nCasa").innerHTML = casa + " casas.";
+												document.getElementById("edificio").innerHTML = valorEdificio + " $";
+												document.getElementById("nEdificio").innerHTML = edificio + " edificios.";
+												document.getElementById("fabrica").innerHTML = valorFabrica + " $";
+																								document.getElementById("nFabrica").innerHTML = fabrica + " fábricas.";
+																								document.getElementById("trabajo").innerHTML = valorTrabajo + " $";
+																								document.getElementById("nTrabajo").innerHTML = trabajo + " trabajadores.";
+																								document.getElementById("ciudad").innerHTML = valorCiudad + " $";
+																								document.getElementById("nCiudad").innerHTML = ciudad + " ciudades.";
+																								document.getElementById("pais").innerHTML = valorPais + " $";
+																								document.getElementById("nPais").innerHTML = pais + " países.";
+																								document.getElementById("continente").innerHTML = valorContinente + " $";
+																								document.getElementById("nContinente").innerHTML = continente + " continentes.";
+																								document.getElementById("planeta").innerHTML = valorPlaneta + " $";
+																								document.getElementById("nPlaneta").innerHTML = planeta + " planeta.";
+																						document.getElementById("imgCasa").innerHTML = imgCasa ;
+																						document.getElementById("imgEdificio").innerHTML = imgEdificio;	
+																						document.getElementById("imgFabrica").innerHTML = imgFabrica;	
+																						document.getElementById("imgTrabajo").innerHTML = imgTrabajo;
+																						document.getElementById("imgCiudad").innerHTML = imgCiudad;
+																						document.getElementById("imgPais").innerHTML = imgPais;
+																						document.getElementById("imgContinente").innerHTML = imgContinente;
+																						document.getElementById("imgPlaneta").innerHTML = imgPlaneta;
+																						
+												if (energy >= 100000000) {
+											 								won();
+											 								
+											 				}
+												
+												if (casa > 0) {
+																				energy = energy + casa / 2;
+
+																}
+												if (edificio > 0) {
+																				energy = edificio * 5 + energy;
+																}
+																if (fabrica > 0) {
+																				energy = fabrica * 50 + energy;
+																}
+																if (ciudad > 0) {
+																				energy = ciudad * 500 + energy ;
+																}
+																if (pais > 0) {
+																				energy = pais * 5000 + energy ;
+																}
+																if (continente > 0) {
+																				energy = continente * 50000 + energy ;
+																}
+																if (planeta > 0) {
+																				energy = planeta * 500000 + energy ;
+																}
+																if (trabajo > 0) {
+																				energy = trabajo * 50 + energy ;
+																}
+																console.log(total);
+																total = casa + edificio + fabrica + ciudad + pais + continente + planeta + energy;
+																
+																				}, 
+																				500,		
+																				);
+																			
+//------------------------------------------
+															
+																				function start() {
+																												if(energy == -1) {
+																																				energy++
+																												alert("Ya puedes empezar a dar Clicks.")
+																																}}
+																				function won() {
+																								if (win == 1) {
+																												alert("Felicidades ganaste el juego, tu puntaje de energía alcanzo los 100 millones. Si quieres empezar de cero puedes precionar el botón que dice reiniciar. Gracias por jugar😁.");
+																												document.getElementById("win").innerHTML = "<img src='https://app.gimnasiomoderno.edu.co/wp-content/uploads/2017/09/win.png' class='win'>";
+																												win++
+																												}}
+																				function reset() {
+																								if (total <= 0) { 
+																												} else {
+																												alert("El juego ha sido reiniciado a sus valores predeterminados, Puedes empezar a dar Clicks");
+												 energy = 0;
+												 casa = 0;
+												 edificio = 0;
+												 fabrica = 0;
+												 trabajo = 0;
+												 ciudad = 0;
+												 pais = 0;
+												 planeta = 0;
+												 continente = 0;
+												 valorCasa = 10;
+												 valorEdificio = 100;
+												 valorFabrica = 1000;
+												 valorCiudad = 10000;
+												 valorPais = 100000;
+												 valorContinente = 1000000;
+												 varlorPlaneta = 10000000;
+												 win = 1;
+												 imgCasa = '';
+												 imgEdificio = "";
+												 imgFabrica = "";
+												 imgTrabajo = "";
+												 imgCiudad = "";
+												 imgPais = "";
+												 imgContinente = "";
+												 imgPlaneta = "";
+												 document.getElementById("win").innerHTML = " ";
+																								}}
+																								
+																								
+																				
+																				
+													
+									</script>
+				</body>
+</html>

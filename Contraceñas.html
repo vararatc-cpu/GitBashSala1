@@ -1,0 +1,110 @@
+<!DOCTYPE HTML>
+<html lang="es">
+				<head>
+								<meta charset="utf-8">
+								<title>Generador de Códigos</title>
+								<style>
+												body{
+																text-align: center;
+																background-color: #8d8d8d;
+																}
+												.title{
+																color: white;
+																}
+												.div1{
+																background-color: #494949;
+																margin: 20px;
+																border-radius: 40px;
+																}
+												#contra{
+																text-align: center;
+																outline: none;
+																background-color: #202020;
+																font-size: 20px;
+																color:white;
+																}
+												.check{
+																color: white;
+																}
+											 .crear{
+											 				font-size: 30px;
+											 				border: none;
+											 				background-color: #ff5d73;
+											 				
+											 				}
+								</style>
+				</head>
+				<body>
+								<h1 class="title">Generador de códigos</h1>
+								<div class="div1">
+								<h2>👇🏻Codigo👇🏻</h2><br>
+								<input type"text" id="contra" placeholder="Codigo">
+								<p class="check"><input type="checkbox" onclick="sim = !sim;">Con Símbolos</p>
+								<p class="check"><input type="checkbox" onclick="num = !num;">Con Números</p>
+								<hr>
+								<button class="crear" onclick="crear()">Generar</button>
+								</div>
+								<script>
+												var contra = document.getElementById("contra").value;
+												var sim = false;
+												var num = false;
+												var letras = new Array("q","Q","w","W","e","E","r","R","t","T","y","Y","u","U","i","I","o","O","p","P","ñ","Ñ","l","L","k","K","j","J","h","H","g","G","f","F","d","D","s","S","a","A","z","Z","x","X","c","C","v","V","b","B","n","N","m","M");
+												var simbol = new Array("@","#","$","_","&","-","(",")","/","*",'"',"'",":",";","!","?","%","=");
+												var number = new Array("1","2","3","4","5","6","7","8","9","0");
+												var x = Math.floor(Math.random() * 53);
+												var y = Math.floor(Math.random() * 2);
+												var z;
+												
+												function crear() {
+																
+																contra = document.getElementById("contra").value = "";
+																if (sim === false && num === false) {
+																			 for (var i = 0; i < 10; i++) {
+																			 				x = Math.floor(Math.random() * 53);
+																			 			contra =	document.getElementById("contra").value = contra + letras[x];
+																			 				}
+																				} else if (sim === true && num === false) {
+																								for (var i = 0; i < 10; i++) {
+																								y = Math.floor(Math.random() * 2);
+																			 				x = Math.floor(Math.random() * 53);
+																			 				if (y == 0) {
+																			 			contra =	document.getElementById("contra").value = contra + letras[x];
+																			 			
+																			 			}else if(y == 1) {
+																			 							z = Math.floor(Math.random() * 18);
+																			 							contra =	document.getElementById("contra").value = contra + simbol[z];
+																			 							}
+																			 				}
+																								} else if (sim === false && num === true) {
+																								for (var i = 0; i < 10; i++) {
+																								y = Math.floor(Math.random() * 2);
+																			 				x = Math.floor(Math.random() * 53);
+																			 				if (y == 0) {
+																			 			contra =	document.getElementById("contra").value = contra + letras[x];
+																			 			
+																			 			}else if(y == 1) {
+																			 							z = Math.floor(Math.random() * 10);
+																			 							contra =	document.getElementById("contra").value = contra + number[z];
+																			 							}
+																			 				}
+																			 				} else if (sim === true && num === true) {
+																								for (var i = 0; i < 10; i++) {
+																								y = Math.floor(Math.random() * 3);
+																			 				x = Math.floor(Math.random() * 53);
+																			 				if (y == 0) {
+																			 			contra =	document.getElementById("contra").value = contra + letras[x];
+																			 			
+																			 			} else if(y == 2) {
+																			 							z = Math.floor(Math.random() * 18);
+																			 							contra =	document.getElementById("contra").value = contra + simbol[z];
+																			 				}
+																			 				else if(y == 1) {
+																			 							z = Math.floor(Math.random() * 10);
+																			 							contra =	document.getElementById("contra").value = contra + number[z];
+																			 							}
+																			 				}
+																			 				}
+																}
+								</script>
+				</body>
+</html>

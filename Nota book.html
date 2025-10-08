@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Thing to do</title>
+        <script src="https://code.jquery.com/jquery-3.1.1.js"></script>
+        <script src="external/jquery/jquery.js"></script>
+        <script src='http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.5/jquery-ui.min.js'></script>
+        <script src="https://kit.fontawesome.com/8eda9e495f.js" crossorigin="anonymous"></script>
+
+
+        <style type="text/css">
+* {
+    margin:0px;
+}
+body{
+    background: #404040;
+}
+/*-------header-nav--------*/
+header{
+    -webkit-box-shadow: 0px 11px 17px 4px rgba(0,0,0,0.55); 
+    box-shadow: 0px 11px 17px 4px rgba(0,0,0,0.55);
+    background: #f54040;
+    height: 40px;
+    width: 100%;
+    position: fixed;
+}
+#more, #add{
+    border: none;
+    background: #f54040;
+    font-size: 30px;
+    margin: 2px;
+    transition: ease 0.2s color;
+}
+div #add{
+    position: relative;
+    top: 0px;
+    left: 300px;
+}
+#add:hover{
+    color: #404040;
+}
+#more:hover{
+    color: #404040;
+}
+
+#anexo{
+    height: 50px;
+    width: 100%;
+}
+/*---------nav---------*/
+nav{
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    background-color: #ffef75;
+    height: 100%;
+    width: 47%;
+    display: none;
+}
+nav img{
+    width: 12%;
+    display: inline;
+    margin-top: 3px;
+    margin-left: 3px;
+}
+nav h2 {
+    display: inline;
+    margin-bottom: 10px;
+}
+nav div{
+    background-color: #ffd94f;
+    border-radius: 0px 0px 15px 15px;
+    padding-bottom: 10px;
+}
+nav ul{
+    margin-bottom: 10px;
+    list-style: none;
+}
+nav li {
+    border-radius: 3px;
+    color: black;
+    margin-top: 18px;
+}
+nav a{
+    text-decoration: none;
+    color: black;
+    margin-top: 5px;
+}
+nav li a:hover {
+    color: white;
+}
+nav .more{
+    color: #f54040;
+    border: none;
+    position: absolute;
+    top: 48%;
+    right: 0px;
+    font-size: 40px;
+    border-radius:50%;
+    background: none;
+}
+nav p{
+    position: absolute;
+    color: #666666;
+    bottom: 20px;
+    left: 5px;
+}
+
+/*-----------panel input--------*/
+
+#panel{
+    display: none;
+    position: fixed;
+    top: 20%;
+    left: 7%;
+    width: 80%;
+    height: 340px;
+    background-color: rgb(44, 115, 209);
+    padding:10px;
+    border-radius: 10px;
+    transition: 300ms display;
+}
+#panel h1{
+    color: #fff;
+    text-align: center;
+}
+#titleNewNote{
+    border: none;
+    font-size: 15px;
+    background-color: #e6e6e6;
+    width: 95%;
+    height: 20px;
+}
+#panel textarea{
+    width: 95%;
+    height: 100px;
+    resize: none;
+    background-color: #e6e6e6;
+    font-size: 15px;
+}
+.cancel:hover {
+    background-color: #ea6161;
+}
+.confirm:hover {
+    background-color: #48cf6e;
+}
+
+/*--------- Notes Content-------*/
+#title h2{
+    color: #fff;
+    text-align: center;
+    margin-top: 5px;
+}
+
+/*----------class for notes-------*/
+.note{
+    /*border: 4px black solid;*/
+    color: white;
+    margin-top: 15px;
+    background-color: #262626;
+    width: 100%;
+    display: none;
+    border-radius: 5px;
+    padding-bottom: 5px;
+    trasition-property: background color;
+    transition: 0.3 ease;
+}
+note div{
+    trasition-property: background color;
+    transition: 0.3 ease;
+}
+note p{
+    display: inline;
+    width: 98%;
+    margin-bottom: 3px;
+}
+.del{
+    width: 32%;
+    display: inline;
+    height: auto;
+    font-size: 30px;
+    border: none;
+    border-radius: 5px;
+    transition: ease;
+    transition-property: color background-color;
+    transition-duration: 0.4s;
+    margin-left: 3px;
+}
+.edit{
+    width: 32%;
+    display: inline;
+    height: auto;
+    font-size: 30px;
+    border: none;
+    border-radius: 5px;
+    transition: ease;
+    transition-property: color background-color;
+    transition-duration: 0.4s;
+}
+.changeColor{
+    width: 32%;
+    display: inline;
+    height: auto;
+    font-size: 30px;
+    border: none;
+    border-radius: 5px;
+    transition: ease;
+    transition-property: color background-color;
+    transition-duration: 0.4s;
+}
+.tbtn:hover {
+    color: white;
+    background-color: #f54040;
+}
+/*--------panel edit--------*/
+
+#panelEdit{
+    display: none;
+    position: fixed;
+    top: 10%;
+    left: 7%;
+    width: 80%;
+    height: 350px;
+    background-color: rgb(44, 115, 209);
+    padding:10px;
+    border-radius: 10px;
+    transition: 300ms display;
+}
+#panelEdit h1{
+    color: #fff;
+    text-align: center;
+}
+#panelEdit input{
+    border: none;
+    font-size: 15px;
+    background-color: #e6e6e6;
+    width: 95%;
+    height: 20px;
+}
+#panelEdit textarea{
+    width: 95%;
+    height: 100px;
+    resize: none;
+    background-color: #e6e6e6;
+    font-size: 15px;
+}
+.cancel, .confirm{
+    border: none;
+    background-color: rgb(70, 170, 255);
+    border-radius: 5px;
+    position: relative;
+    left: 17%;
+    margin: 5px;
+    font-size: 25px;
+    padding: 2px;
+    transition-duration: 300ms;
+    transition-property: background-color;
+    transition-timing-function: ease-in;
+}
+#cancel:hover {
+    background-color: #ea6161;
+}
+#confirm:hover {
+    background-color: #48cf6e;
+}
+
+/*--------panel change color--------*/
+
+#panelColor{
+    display: none;
+    position: fixed;
+    top: 10%;
+    left: 7%;
+    width: 80%;
+    height: 300px;
+    background-color: rgb(44, 115, 209);
+    padding:10px;
+    border-radius: 10px;
+    transition: 300ms display;
+    text-align: center;
+}
+#panelColor h1{
+    
+}
+#panelColor #bgColor{
+    border: none;
+    font-size: 15px;
+    background-color: #e6e6e6;
+    width: 60%;
+    height: 30px;
+    text-align: center;
+}
+#panelColor #fontColor{
+    width: 60%;
+    height: 30px;
+    resize: none;
+    background-color: #e6e6e6;
+    font-size: 15px;
+    text-align: center;
+}
+        </style>
+
+
+    </head>
+    <body>
+        <header>
+            <div>
+                <button class="more" id="more">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <button id="add" onclick="newNote()">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            <nav>
+                <div>
+                    <img src="https://blob.sololearn.com/avatars/be7268af-b11f-45bb-8868-6de42b5b64c3.jpg">
+                    <h2>Social media</h2>
+                </div>
+                <br />
+                <ul>
+                    <li>
+                        <a href="https://vm.tiktok.com/ZMdPuXKNQ/"><i class="fab fa-tiktok"></i> Tik Tok</a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/visac95?r=nametag"><i class="fab fa-instagram"></i> Instagram</a>
+                    </li>
+                    <li>
+                        <a href="https://www.twitch.tv/visac95"><i class="fab fa-twitch"></i> Twitch</a>
+                    </li>
+                </ul>
+                <button class="more"><i class="fas fa-times-circle"></i></button>
+                <p>Create by Visac95</p>
+            </nav>
+        </header>
+        <div id="anexo"></div>
+        <section id="notes">
+            <div id="title">
+                <h2>Thing to do</h2>
+                <hr>
+            </div>
+            <div id="panel">
+                <h1>Add Task</h1><hr><br>
+                <h3> Task title</h3>
+                <br>
+                <input id="titleNewNote" type="text" placeholder="Note title" maxlength="30">
+                <br><br><br>
+                <h3> Description </h3>
+                <br>
+                <textarea id="descNewNote" maxlength="150" placeholder="Describe your task"></textarea>
+                <button class="cancel" onclick="confirmNewNote(false)">
+                    <h6><i class="fas fa-times-circle"></i> Cancel</h6>
+                </button>
+                <button class="confirm" onclick="confirmNewNote(true)">
+                    <h6><i class="fas fa-check-circle"></i> Confirm</h6>
+                </button>
+            </div>
+            
+            
+            <div id="panelEdit">
+                <h1>Edit Task</h1><hr><br>
+                <h3> Task title</h3>
+                <br>
+                <input id="titleEdit" type="text" placeholder="Note title" maxlength="30">
+                <br><br><br>
+                <h3> Description </h3>
+                <br>
+                <textarea id="descEdit" maxlength="150" placeholder="Describe your task"></textarea>
+                <button class="cancel" onclick="confirmEdit(false)">
+                    <h6><i class="fas fa-times-circle"></i> Cancel</h6>
+                </button>
+                <button class="confirm" onclick="confirmEdit(true)">
+                    <h6><i class="fas fa-check-circle"></i> Confirm</h6>
+                </button>
+            </div>
+            <div id="panelColor">
+                <h1>Change the panel color</h1><hr><br>
+                <h3>Background color</h3>
+                <br>
+                <input id="bgColor" type="color">
+                <br><br><br>
+                <h3>Color de la letra</h3>
+                <br>
+                <input id="fontColor" type="color">
+                <br>
+                <br />
+                <button class="cancel" onclick="confirmColor(false)">
+                    <h6><i class="fas fa-times-circle"></i> Cancel</h6>
+                </button>
+                <button class="confirm" onclick="confirmColor(true)">
+                    <h6><i class="fas fa-check-circle"></i> Confirm</h6>
+                </button>
+            </div>
+            <div id="list-task">
+                
+            </div>
+        </section>
+
+        <script type="text/javascript">
+$(function  (){
+    $(".more").on("click", function (){
+        $("nav").fadeToggle(500);
+    });
+    setTimeout(function (){
+        alert("Hello, this code took me several days and I hope you like it, if you find any error you can leave it in the comments. Enjoy!");
+        alert("I have a goal of 10 likes, please if you like it, give it a like.")
+    },100);
+})
+
+
+
+
+
+
+
+
+var temthis;
+//------------- btn of plus----------
+
+function newNote(){
+
+        setTimeout(function(){
+    $("#panel").slideDown("300")},200);
+    }
+    
+function confirmNewNote(confirm){
+    var newTitle = $("#titleNewNote").val();
+    var newDesc = $("#descNewNote").val();
+    
+    //--------create a new task --------
+    if(confirm && newTitle !== "" && newDesc !== ""){
+        var button = "<button onclick='$(this).parent().slideUp(700);' class = 'del tbtn'> <i class='far fa-trash-alt'></i> </button>  <button class='edit tbtn' onclick='edit($(this));'><i class='fas fa-pencil-alt'></i></button>  <button class='changeColor tbtn' onclick='colored($(this));'> <i class='fas fa-palette'></i></button>";
+    
+        var newNote = "<h3>" + newTitle + "</h3> <p>" + newDesc + "</p>" + button;
+        var elem = $("<div class='note'></div>").html(newNote);
+    
+        $("#list-task").append(elem);
+        $(".note").slideDown(500);
+        setTimeout(function(){
+        $("#panel").slideUp("300")},200);
+        
+        
+    
+    //---------delete the values past-----
+        $("#titleNewNote").val("");
+        $("#descNewNote").val("");
+    //--------cancel create new task-----
+    }else if (!confirm){
+        setTimeout(function(){
+        $("#panel").slideUp("300");
+        $("#titleNewNote").val("");
+        $("#descNewNote").val("");
+        },300);
+        
+        //-------if dont write anything------
+    }else{
+        alert("Write a Title and Description for your task!")
+    }
+}
+    //---------tasks constructor-------
+    
+function tasks(title, desc){
+    this.title = title;
+    this.desc = desc;
+}
+
+//-----------btn for edit task-----
+function edit(obj){
+    setTimeout(function(){
+        $("#panelEdit").slideDown("300")},200);
+    
+    var acTitle = obj.siblings().eq(0).html();
+    var acDesc = obj.siblings().eq(1).html();
+    $("#titleEdit").val(acTitle);
+    $("#descEdit").val(acDesc);
+    temthis = obj;
+}
+
+function confirmEdit(bool){
+    var nTitle = $("#titleEdit").val();
+    var nDesc = $("#descEdit").val();
+    if(bool && nTitle !== "" && nDesc !== ""){
+        temthis.siblings().eq(0).html(nTitle);
+        temthis.siblings().eq(1).html(nDesc);
+        setTimeout(function(){
+            $("#panelEdit").slideUp("300")},200);
+    }else if(!bool){
+        setTimeout(function(){
+            $("#panelEdit").slideUp("300")},200);
+    }else{
+        alert("Write a Title and Description for your task!")
+    }
+}
+//--------btn change color--------
+function colored(obj){
+    setTimeout(function(){
+        $("#panelColor").slideDown("300")},200);
+    temthis = obj;
+}
+
+function confirmColor(bool){
+    var nBgColor = $("#bgColor").val();
+    var nColor = $("#fontColor").val();
+    if(bool && nBgColor !== "" && nColor !== ""){
+        temthis.parent().css("background-color", nBgColor);
+        temthis.parent().css("color", nColor);
+        setTimeout(function(){
+            $("#panelColor").slideUp("300")},200);
+    }else if(!bool){
+        setTimeout(function(){
+            $("#panelColor").slideUp("300")},200);
+    }else{
+        alert("Choose a color for your task!")
+    }
+}
+        </script>
+
+
+    </body>
+</html>

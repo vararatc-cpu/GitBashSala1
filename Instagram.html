@@ -1,0 +1,53 @@
+<!doctype html>
+  <html lang="es" style="background-color: #ffffff;">
+  <script type="text/javascript">
+      var numberFolowers = 0;
+      var folowers = "Seguidores: ";
+      var likes = " | Likes: "
+      var happy ="Felicidades tienes: ";
+      var numberLikes = 0;
+      function seguidores() {
+      			 	numberFolowers++
+      				 alert("Tienes un nuevo seguidor");
+      				};
+      				function feliz() {
+      								if (numberFolowers == 1) {
+alert(happy + numberFolowers + " " + "seguidor" + " y " + numberLikes + " Likes")         
+             }
+             else {
+             				alert(happy + numberFolowers +   
+             								" " + "seguidores" + " y " + numberLikes + " Likes")
+             				}
+             				};
+          function like() {
+          				numberLikes++
+          				alert("Alguien le dio un Like a tu foto");
+          				}
+     </script>
+    <head>
+      <title>Mi juego </title>
+      <meta charset="utf-8">
+      <meta name="description" content="Este es mi primer juego que creo">
+      <meta name="author" content="Samuel Ararat">
+    </head>
+    <body>
+    <div><h1 ><strong>Instagram</strong></h1></div>
+    <div style="border:solid 2px;border-radius:5px; background-color:#b9d1ff;"
+    >
+     <img style="display:inline;border-radius:15px;" src="https://i.redd.it/kg5onmo1nib21.jpg" weidth="20px" height="20px">
+    <p style="display:inline;" style="font-size:15px;">@perritosLindos</p>
+    </div>
+    <div style="border:solid 2px;border-radius:3px;background-color:#b9d1ff;">
+    <img style="border:solid 3px;border-radius:3px" src="https://i.pinimg.com/originals/21/c1/13/21c113e05f1a219989a0b07a03b1577a.jpg" widht="400px" height="400px"><br>
+    <button type="button" onclick="like()">👍🏼Me gusta</button>
+    </div>
+    <hr>
+    <div>
+    <button type="button" onclick="seguidores()">Seguir</button><br>
+      				<button type="button" onclick="alert(folowers + numberFolowers + likes + numberLikes) ">ver seguidores y likes</button>
+    
+      <button type="button" onclick="feliz()">Felicidades</button>
+      </div>
+    </body>
+  </html>
+  

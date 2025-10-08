@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    				<meta  charset="utf-8">
+    				<style>
+    				body {
+    background-color: #494949;
+}
+.title{
+    border: solid 3px;
+    text-align: center;
+}
+#name{
+    font-size: 23px;
+    color: white;
+    background-color: #494949;
+    border: solid 2px;
+    outline: none;
+    border-color: white;
+    border-radius: 5px;
+}
+.div1{
+    background-color: #e95555;
+    text-align: center;
+    margin: 20px;
+    border-radius: 15px;
+}
+button{
+    font-size:20px;
+    background-color: #e95495;
+    border: normal ;
+    outline: none;
+}
+    				</style>
+        <title>Tu palabra en numeros binarios</title>
+    </head>
+    <body onload="load()">
+        <h1 class="title">Tu palabra en codigo binario.</h1>
+        <div class="div1">
+        <h3>👇🏻Primero escribe tu palabra aquí abajo.👇🏻</h3>
+        <input id="name" type="text" placeholder="Escribe Tu Palabra Aquí" >
+        <p id="result"></p>
+        <h3>Finalmente oprime el botón "Transformar".</h3>
+        <button onclick="create()">Transformar</button>
+        <p id="binary"></p>
+        <hr>
+        <p>Sigueme en instagram😻🙂.<br><a href="https://www.instagram.com/victorararat4000?r=nametag">@victorararat4000</a></p>
+        </div>
+        <script>
+function load() {
+alert ("Bienvenido aquí convertiré tu palabra en números binarios sólo se aceptan letras sin números ni símbolos.");
+
+alert ("por favor aprecia el esfuerzo, estoy aprendiendo.😉😌")
+}
+
+var name;
+var binary;
+
+var A = " 1000001 ";
+var B = " 1000010 ";
+var C = " 1000011 ";
+var D = " 1000100 ";
+var E = " 1000101 ";
+var F = " 1000110 ";
+var G = " 1000111 ";
+var H = " 1001000 ";
+var I = " 1001001 ";
+var J = " 1001010 ";
+var K = " 1001011 ";
+var L = " 1001100 ";
+var M = " 1001101 ";
+var N = " 1001110 ";
+var Ñ = " 10100101 ";
+var O = " 1001111 ";
+var P = " 1010000 ";
+var Q = " 1010001 ";
+var R = " 1010010 ";
+var S = " 1010011 ";
+var T = " 1010100 ";
+var U = " 1010101 ";
+var V = " 1010110 ";
+var W = " 1010111 ";
+var X = " 1011000 ";
+var Y = " 1011001 ";
+var Z = " 1011010 ";
+
+var a = " 1100001 ";
+var b = " 1100010 ";
+var c = " 1100011 ";
+var d = " 1100100 ";
+var e = " 1100101 ";
+var f = " 1100110 ";
+var g = " 1100111 ";
+var h = " 1101000 ";
+var i1 = " 1101001 ";
+var j = " 1101010 ";
+var k = " 1101011 ";
+var l = " 1101100 ";
+var m = " 1101101 ";
+var n = " 1101110 ";
+var ñ = " 10100100 ";
+var o = " 1101111 ";
+var p = " 1110000 ";
+var q = " 1110001 ";
+var r = " 1110010 ";
+var s = " 1110011 ";
+var t = " 1110100 ";
+var u = " 1110101 ";
+var v = " 1110110 ";
+var w = " 1110111 ";
+var x = " 1111000 ";
+var y = " 1111001 ";
+var z = " 1111010 ";
+
+var á = " 10100000 ";
+var é = " 10000010 ";
+var í = " 10100001 ";
+var ó = " 10100010 ";
+var ú = " 10100011 ";
+
+var Á = " 10110101 ";
+var É = " 10010000 ";
+var Í = " 11010110 ";
+var Ó = " 11100000 ";
+var Ú = " 11101001 ";
+
+function create() {
+    
+    if (document.getElementById("name").value != "") {
+    document.getElementById("binary").innerHTML = "";
+    console.log("Loading...");
+    name = document.getElementById("name").value;
+    binary = document.getElementById("binary").innerHTML;
+    
+    for (var i = 0; i < 30; i++) {
+    
+    
+        if (name[i] === "a"){
+           binary = document.getElementById("binary").innerHTML = binary + a;
+           binary;
+        }
+        else if (name[i] === "b"){
+           binary = document.getElementById("binary").innerHTML = binary + b;
+           binary;
+        }
+        else if (name[i] === "c"){
+           binary = document.getElementById("binary").innerHTML = binary + c;
+           binary;
+        }
+        else if (name[i] === "d"){
+           binary = document.getElementById("binary").innerHTML = binary + d;
+           binary;
+        }
+        else if (name[i] === "e"){
+           binary = document.getElementById("binary").innerHTML = binary + e;
+           binary;
+        }
+        else if (name[i] === "f"){
+           binary = document.getElementById("binary").innerHTML = binary + f;
+           binary;
+        }
+        else if (name[i] === "g"){
+           binary = document.getElementById("binary").innerHTML = binary + g;
+           binary;
+        }
+        else if (name[i] === "h"){
+           binary = document.getElementById("binary").innerHTML = binary + h;
+           binary;
+        }
+        else if (name[i] === "j"){
+           binary = document.getElementById("binary").innerHTML = binary + h;
+           binary;
+        }
+        else if (name[i] === "i"){
+           binary = document.getElementById("binary").innerHTML = binary + i1;
+           binary;
+        }
+        else if (name[i] === "j"){
+           binary = document.getElementById("binary").innerHTML = binary + k;
+           binary;
+        }
+        else if (name[i] === "k"){
+           binary = document.getElementById("binary").innerHTML = binary + k;
+           binary;
+        }
+        else if (name[i] === "l"){
+           binary = document.getElementById("binary").innerHTML = binary + l;
+           binary;
+        }
+        else if (name[i] === "m"){
+           binary = document.getElementById("binary").innerHTML = binary + m;
+           binary;
+        }
+        else if (name[i] === "n"){
+           binary = document.getElementById("binary").innerHTML = binary + m;
+           binary;
+        }
+        else if (name[i] === "ñ"){
+           binary = document.getElementById("binary").innerHTML = binary + ñ;
+           binary;
+        }
+        else if (name[i] === "o"){
+           binary = document.getElementById("binary").innerHTML = binary + o;
+           binary;
+        }
+        else if (name[i] === "p"){
+           binary = document.getElementById("binary").innerHTML = binary + p;
+           binary;
+        }
+        else if (name[i] === "q"){
+           binary = document.getElementById("binary").innerHTML = binary + q;
+           binary;
+        }
+        else if (name[i] === "r"){
+           binary = document.getElementById("binary").innerHTML = binary + r;
+           binary;
+        }
+        else if (name[i] === "s"){
+           binary = document.getElementById("binary").innerHTML = binary + s;
+           binary;
+        }
+        else if (name[i] === "t"){
+           binary = document.getElementById("binary").innerHTML = binary + t;
+           binary;
+        }
+        else if (name[i] === "u"){
+           binary = document.getElementById("binary").innerHTML = binary + u;
+           binary;
+        }
+        else if (name[i] === "v"){
+           binary = document.getElementById("binary").innerHTML = binary + v;
+           binary;
+        }
+        else if (name[i] === "w"){
+           binary = document.getElementById("binary").innerHTML = binary + w;
+           binary;
+        }
+        else if (name[i] === "x"){
+           binary = document.getElementById("binary").innerHTML = binary + x;
+           binary;
+        }
+        else if (name[i] === "y"){
+           binary = document.getElementById("binary").innerHTML = binary + y;
+           binary;
+        }
+        else if (name[i] === "z"){
+           binary = document.getElementById("binary").innerHTML = binary + z;
+           binary;
+        }
+        
+        
+        else if (name[i] === "A"){
+           binary = document.getElementById("binary").innerHTML = binary + A;
+           binary;
+        }
+        else if (name[i] === "B"){
+           binary = document.getElementById("binary").innerHTML = binary + B;
+           binary;
+        }
+        else if (name[i] === "C"){
+           binary = document.getElementById("binary").innerHTML = binary + C;
+           binary;
+        }
+        else if (name[i] === "D"){
+           binary = document.getElementById("binary").innerHTML = binary + D;
+           binary;
+        }
+        else if (name[i] === "E"){
+           binary = document.getElementById("binary").innerHTML = binary + E;
+           binary;
+        }
+        else if (name[i] === "F"){
+           binary = document.getElementById("binary").innerHTML = binary + F;
+           binary;
+        }
+        else if (name[i] === "G"){
+           binary = document.getElementById("binary").innerHTML = binary + G;
+           binary;
+        }
+        else if (name[i] === "H"){
+           binary = document.getElementById("binary").innerHTML = binary + H;
+           binary;
+        }
+        else if (name[i] === "I"){
+           binary = document.getElementById("binary").innerHTML = binary + I;
+           binary;
+        }
+        else if (name[i] === "J"){
+           binary = document.getElementById("binary").innerHTML = binary + J;
+           binary;
+        }
+        else if (name[i] === "K"){
+           binary = document.getElementById("binary").innerHTML = binary + K;
+           binary;
+        }
+        else if (name[i] === "L"){
+           binary = document.getElementById("binary").innerHTML = binary + L;
+           binary;
+        }
+        else if (name[i] === "M"){
+           binary = document.getElementById("binary").innerHTML = binary + M;
+           binary;
+        }
+        else if (name[i] === "N"){
+           binary = document.getElementById("binary").innerHTML = binary + N;
+           binary;
+        }
+        else if (name[i] === "Ñ"){
+           binary = document.getElementById("binary").innerHTML = binary + Ñ;
+           binary;
+        }
+        else if (name[i] === "O"){
+           binary = document.getElementById("binary").innerHTML = binary + O;
+           binary;
+        }
+        else if (name[i] === "P"){
+           binary = document.getElementById("binary").innerHTML = binary + P;
+           binary;
+        }
+        else if (name[i] === "Q"){
+           binary = document.getElementById("binary").innerHTML = binary + Q;
+           binary;
+        }
+        else if (name[i] === "R"){
+           binary = document.getElementById("binary").innerHTML = binary + R;
+           binary;
+        }
+        else if (name[i] === "S"){
+           binary = document.getElementById("binary").innerHTML = binary + S;
+           binary;
+        }
+        else if (name[i] === "T"){
+           binary = document.getElementById("binary").innerHTML = binary + T;
+           binary;
+        }
+        else if (name[i] === "U"){
+           binary = document.getElementById("binary").innerHTML = binary + U;
+           binary;
+        }
+        else if (name[i] === "V"){
+           binary = document.getElementById("binary").innerHTML = binary + V;
+           binary;
+        }
+        else if (name[i] === "W"){
+           binary = document.getElementById("binary").innerHTML = binary + W;
+           binary;
+        }
+        else if (name[i] === "X"){
+           binary = document.getElementById("binary").innerHTML = binary + X;
+           binary;
+        }
+        else if (name[i] === "Y"){
+           binary = document.getElementById("binary").innerHTML = binary + Y;
+           binary;
+        }
+        else if (name[i] === "Z"){
+           binary = document.getElementById("binary").innerHTML = binary + Z;
+           binary;
+        }
+        else if (name[i] === " "){
+           binary = document.getElementById("binary").innerHTML = binary + "<br>" + '<hr>';
+           binary;
+        }
+        
+    }
+    console.log("...procesando tu palabra...");
+    console.log("...Conversion Finalizada");
+    alert ("Los espacios que contienen tu palabra sean representados con una línea horizontal.");   
+    }
+    else {
+        console.log ("Primero debes escribir una palabra.");
+        alert ("Primero debes escribir una palabra.");
+    }
+}
+
+        </script>
+    </body>
+</html>

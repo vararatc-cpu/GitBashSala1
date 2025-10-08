@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es" style="background-color:#ff5d5d;">
+				<head>
+								<title>Compras</title>
+								<style>
+												.div{
+																border-radius: 7px;
+																}
+												button{
+																background-color:#a1972c;
+																border-radius:5px;
+																border: solid 2px;
+																height: 40px;
+																font-size: 20px
+																}
+												#total{
+																color: #5b5b5b;
+																}
+								</style>
+				</head>
+				<body>
+								<h1>Lista de productos</h1>
+								<p>NOTA: Una vez que reinicies la cuenta te diran el total a pagar.</p><hr>
+								<div class="div" style="background-color: #bdbdbd;">
+								<h4>Javon de manos: 0.50 $.</h4>
+								<button type="button" onclick="console.log(comprarJabon())"><strong>1 Jabon</strong>
+								</button><br>
+								<h4>Papel higiénico: 1.10 $.</h4>
+								<button type="button" onclick="console.log(comprarPapel())"><strong>1 Papel higiénico</strong>
+								</button><br>
+								<h4>Pasta dental: 1 $.</h4>
+								<button type="button" onclick="console.log(comprarPasta())"><strong>1 Pasta dental</strong>
+								</button><br>
+								<h4>Funda de detergente: 3 $.</h4>
+								<button type="button" onclick="console.log(comprarDetergente())"><strong>1 Funda de detergente</strong>
+								</button>
+								<h4 id="total"></h4>
+								<hr>
+								<button type="button" onclick="total()"><strong>Reiniciar Cuenta</strong>
+								</button>
+								<br>
+								</div>
+								<script type="text/javascript">
+												var precioTotal = 0;
+												var jabon = 0.50;
+												var papel = 1.10;
+												var pasta = 1;
+												var detergente = 3;
+												
+											 function comprarJabon() {
+											 				precioTotal += jabon;
+											 				alert("Se ha puesto un jabon en la lista(" + jabon + "0)ctvs.");
+											 				}
+											 				function comprarPapel() {
+											 				precioTotal += papel;
+											 				alert("Se ha puesto un papel higiénico en la lista(" + papel + ")$.");
+											 				}
+											 				function comprarPasta() {
+											 				precioTotal += pasta;
+											 				alert("Se ha puesto una pasta dental en la lista(" + pasta + ")$.");
+											 				}
+											 				function comprarDetergente() {
+											 				precioTotal += detergente;
+											 				alert("Se ha puesto una funda de detergente en la lista(" + detergente + ")$.");
+											 				}
+											 				function total(){
+											 								if (precioTotal !== 0) {
+											 								alert("El total es de: " + precioTotal + " $.");
+											 								
+											 				} else {
+											 								alert("Primero escoge los productos que deseas");}
+											 								precioTotal = 0;
+											 								}
+											 				window.setInterval(
+											 								function () {
+											 												document.getElementById("total").innerHTML = "Por pagar: " + precioTotal;
+											 												},1000 / 30
+											 								);
+								</script>
+				</body>
+</html>				
